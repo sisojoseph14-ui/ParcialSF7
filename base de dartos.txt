@@ -1,0 +1,19 @@
+
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE inscrito_areas;
+TRUNCATE TABLE inscritos;
+SET FOREIGN_KEY_CHECKS = 1;
+
+ALTER TABLE inscritos MODIFY COLUMN firma_digital VARCHAR(255);
+ALTER TABLE inscritos MODIFY COLUMN estado VARCHAR(20) DEFAULT 'valido';
+
+ALTER TABLE inscrito_areas DROP FOREIGN KEY IF EXISTS fk_inscrito;
+ALTER TABLE inscrito_areas DROP FOREIGN KEY IF EXISTS fk_area;
+
+ALTER TABLE inscrito_areas 
+ADD CONSTRAINT fk_inscrito 
+FOREIGN KEY (inscriptor_id) REFERENCES inscritos(id) ON DELETE CASCADE;
+
+ALTER TABLE inscrito_areas 
+ADD CONSTRAINT fk_area 
+FOREIGN KEY (area_interes_id) REFERENCES areas_interes(id) ON DELETE CASCADE;
